@@ -1,4 +1,8 @@
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
 import java.util.Set;
 
 public class Practice {
@@ -138,6 +142,15 @@ public class Practice {
      *         false otherwise (including when root is null)
      */
     public static boolean hasRepeatedValue(TreeNode root) {
-        return false;
+        return contains(root, new HashSet<>());
+    }
+
+    private static boolean contains(TreeNode root, Set<Integer> seen) {
+        if (root == null) return false;
+        if (!seen.add(root.data)) return true;
+
+        return contains(root.left, seen) || contains(root.right, seen);
+
+        
     }
 }
